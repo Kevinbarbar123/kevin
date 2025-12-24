@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>K Properties | Real Estate</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { margin:0; font-family:Arial, sans-serif; color:#222; }
+    header { background:#111; color:#fff; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:10; }
+    header .logo { font-size:20px; font-weight:bold; }
+    header nav a { color:#fff; margin-left:16px; text-decoration:none; font-size:14px; }
+    header nav a:hover { text-decoration:underline; }
+
+    .hero { padding:80px 20px; background:url('https://images.pexels.com/photos/439391/pexels-photo-439391.jpeg') center/cover no-repeat; color:#fff; text-align:center; position:relative; }
+    .hero::before { content:''; position:absolute; inset:0; background:rgba(0,0,0,0.55); }
+    .hero-content { position:relative; max-width:600px; margin:0 auto; }
+    .hero h1 { font-size:36px; margin-bottom:10px; }
+    .hero p { font-size:16px; margin-bottom:20px; }
+    .btn { display:inline-block; padding:10px 20px; border-radius:4px; text-decoration:none; font-size:14px; cursor:pointer; }
+    .btn-primary { background:#f5b223; color:#111; font-weight:bold; }
+    .btn-outline { border:1px solid #fff; color:#fff; margin-left:8px; }
+
+    section { padding:50px 20px; max-width:1100px; margin:0 auto; }
+    h2 { font-size:26px; margin-bottom:20px; }
+
+    .grid { display:grid; gap:20px; }
+    @media (min-width: 768px) {
+      .grid-3 { grid-template-columns:repeat(3, 1fr); }
+      .grid-2 { grid-template-columns:repeat(2, 1fr); }
+    }
+
+    .card { border:1px solid #eee; border-radius:6px; overflow:hidden; background:#fff; }
+    .card img { width:100%; height:180px; object-fit:cover; }
+    .card-body { padding:12px 14px 16px; }
+    .card-title { font-size:16px; font-weight:bold; margin-bottom:4px; }
+    .card-meta { font-size:13px; color:#777; margin-bottom:4px; }
+    .card-price { font-size:15px; font-weight:bold; color:#111; margin-bottom:8px; }
+
+    .about-text { line-height:1.6; font-size:15px; }
+
+    .contact-box { display:grid; gap:20px; }
+    .contact-info p { margin:4px 0; font-size:14px; }
+    form input, form textarea, form select {
+      width:100%; padding:8px; margin-bottom:10px; font-size:14px;
+      border:1px solid #ccc; border-radius:4px;
+    }
+    form button { border:none; }
+
+    footer { background:#111; color:#aaa; padding:20px; text-align:center; font-size:13px; margin-top:40px; }
+    footer a { color:#f5b223; text-decoration:none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">K Properties</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#listings">Listings</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Your Real Estate Partner in Lebanon</h1>
+    <p>Buying, selling or renting? K Properties helps you find the right property in Metn, Beirut and all over Lebanon.</p>
+    <a href="#listings" class="btn btn-primary">View Listings</a>
+    <a href="#contact" class="btn btn-outline">List Your Property</a>
+  </div>
+</section>
+
+<!-- FEATURED LISTINGS -->
+<section id="listings">
+  <h2>Featured Listings</h2>
+  <div class="grid grid-3">
+
+    <div class="card">
+      <img src="https://images.pexels.com/photos/439391/pexels-photo-439391.jpeg" alt="Apartment 1" />
+      <div class="card-body">
+        <div class="card-title">Modern Apartment - Beit Merry</div>
+        <div class="card-meta">3 Bedrooms · 2 Bathrooms · 150 m²</div>
+        <div class="card-price">$230,000</div>
+        <div class="card-meta">Ref: KP-001 · For Sale</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg" alt="Apartment 2" />
+      <div class="card-body">
+        <div class="card-title">Sunny Apartment - Mansourieh</div>
+        <div class="card-meta">2 Bedrooms · 2 Bathrooms · 120 m²</div>
+        <div class="card-price">$750 / month</div>
+        <div class="card-meta">Ref: KP-002 · For Rent</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.pexels.com/photos/439227/pexels-photo-439227.jpeg" alt="Apartment 3" />
+      <div class="card-body">
+        <div class="card-title">Luxury Duplex - Adma</div>
+        <div class="card-meta">4 Bedrooms · 4 Bathrooms · 280 m²</div>
+        <div class="card-price">$1,000,000</div>
+        <div class="card-meta">Ref: KP-003 · For Sale</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About K Properties</h2>
+  <div class="about-text">
+    <p>K Properties is a modern real estate company based in Lebanon, focused on residential and investment properties in Metn, Beirut and surrounding areas.</p>
+    <p>Whether you are buying your first apartment, upgrading, or searching for a high‑return investment, K Properties offers:</p>
+    <ul>
+      <li>Verified listings with real photos and accurate details</li>
+      <li>Honest pricing and transparent negotiations</li>
+      <li>Personalized support from viewing to contract signing</li>
+    </ul>
+    <p>Tell us what you are looking for, and we will send you a short list of properties that really match your criteria.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <div class="contact-box">
+    <div class="contact-info">
+      <p><strong>K Properties</strong></p>
+      <p>Metn · Lebanon</p>
+      <p>Phone / WhatsApp: +961 70 000 000</p>
+      <p>Email: info@kpropertieslb.com</p>
+      <p>Instagram / TikTok: @kproperties</p>
+    </div>
+
+    <form action="#" method="post">
+      <input type="text" name="name" placeholder="Full Name" required />
+      <input type="tel" name="phone" placeholder="Phone / WhatsApp" required />
+      <input type="email" name="email" placeholder="Email (optional)" />
+      <select name="service" required>
+        <option value="">I want to...</option>
+        <option value="buy">Buy a property</option>
+        <option value="rent">Rent a property</option>
+        <option value="sell">Sell / list my property</option>
+      </select>
+      <textarea name="message" rows="4" placeholder="Tell us what you are looking for (area, budget, size)"></textarea>
+      <button class="btn btn-primary" type="submit">Send Inquiry</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> K Properties · All rights reserved.
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
