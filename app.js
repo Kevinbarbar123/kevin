@@ -19,7 +19,6 @@ const ADMIN_ACCOUNT_KEY = "kPropertiesAdminAccount";
 const ADMIN_ACCOUNTS_KEY = "kPropertiesAdminAccounts";
 const LEAD_POPUP_KEY = "kPropertiesLeadPopupDismissed";
 const SUPABASE_CONFIG = window.K_PROPERTIES_CONFIG?.supabase || {};
-const ANALYTICS_CONFIG = window.K_PROPERTIES_CONFIG?.analytics || {};
 const SUPABASE_LISTINGS_TABLE = SUPABASE_CONFIG.listingsTable || "listings";
 const SUPABASE_PHOTOS_BUCKET = SUPABASE_CONFIG.photosBucket || "property-photos";
 const SUPABASE_BACKEND = SUPABASE_CONFIG.backend || "table";
@@ -2329,28 +2328,11 @@ function prepareDecisionTools() {
 }
 
 function prepareAnalytics() {
-  const googleAnalyticsId = ANALYTICS_CONFIG.googleAnalyticsId;
-
-  if (!googleAnalyticsId) {
-    return;
-  }
-
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(googleAnalyticsId)}`;
-  document.head.append(script);
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag() {
-    window.dataLayer.push(arguments);
-  };
-  window.gtag("js", new Date());
-  window.gtag("config", googleAnalyticsId);
+  window.KP_ANALYTICS?.init();
 }
 
 function trackConversion(name, params = {}) {
-  if (typeof window.gtag === "function") {
-    window.gtag("event", name, params);
-  }
+  window.KP_ANALYTICS?.track(name, params);
 }
 
 function prepareConversionTracking() {

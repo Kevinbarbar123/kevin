@@ -1,7 +1,8 @@
 window.K_PROPERTIES_CONFIG = {
   listingsApi: "/api/listings",
   analytics: {
-    googleAnalyticsId: ""
+    googleAnalyticsId: "",
+    metaPixelId: ""
   },
   supabase: {
     url: "https://nnvndtabieouujzyywoe.supabase.co",
