@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <base href="/">
+    <meta name="description" content="K Properties admin page for managing brokerage listings.">
+    <title>K Properties Admin</title>
+    <link rel="icon" type="image/png" href="assets/k-properties-logo.png">
+    <link rel="apple-touch-icon" href="assets/k-properties-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=17">
+  </head>
+  <body class="admin-page admin-locked">
+    <header class="site-header admin-header">
+      <a class="brand" href="index.html?refresh=5" aria-label="K Properties home">
+        <span class="brand-mark">
+          <img src="assets/k-properties-logo.png" alt="">
+        </span>
+        <span>
+          <strong>K Properties</strong>
+          <small>Admin</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Admin navigation">
+        <a href="index.html?refresh=5">Viewer</a>
+        <a href="/seller-leads">Seller Leads</a>
+        <a href="#listingForm">Add Listing</a>
+        <a href="https://wa.me/96171467684">WhatsApp</a>
+      </nav>
+    </header>
+
+    <main class="admin-shell">
+      <section class="admin-hero">
+        <div>
+          <p class="eyebrow">Control room</p>
+          <h1>Listings Admin</h1>
+          <p>Add, edit, publish, or remove properties. Changes are saved online and appear for every visitor immediately.</p>
+        </div>
+        <div class="admin-stat">
+          <span id="listingCount">0</span>
+          <small>active listings</small>
+        </div>
+      </section>
+
+      <section id="adminAuthPanel" class="admin-auth-panel">
+        <div>
+          <p class="eyebrow">Secure admin</p>
+          <h2>Sign In</h2>
+          <p>Enter your K Properties admin account to manage online listings.</p>
+        </div>
+        <form id="adminAuthForm" class="admin-auth-form">
+          <label>
+            Username
+            <input id="adminUser" type="text" autocomplete="username" required placeholder="main">
+          </label>
+          <label>
+            Admin password
+            <input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Password">
+          </label>
+          <button class="primary-button" type="submit">Sign In</button>
+          <p id="adminAuthStatus"></p>
+        </form>
+      </section>
+
+      <section id="adminWorkspace" class="admin-layout" hidden>
+        <form id="listingForm" class="listing-form">
+          <input id="listingId" type="hidden">
+          <input id="isHidden" type="hidden" value="false">
+          <div class="form-heading">
+            <div>
+              <p class="eyebrow">Property details</p>
+              <h2 id="formTitle">Add Listing</h2>
+            </div>
+            <button class="ghost-button" type="button" id="resetFormButton">New</button>
+          </div>
+
+          <label>
+            Title
+            <input id="title" name="title" required placeholder="Modern apartment in Beirut">
+          </label>
+
+          <label id="ownerField" hidden>
+            Listing owner
+            <select id="ownerId" name="ownerId"></select>
+          </label>
+
+          <div class="form-grid">
+            <label>
+              Status
+              <select id="status" name="status" required>
+                <option>For Sale</option>
+                <option>For Rent</option>
+                <option>Sold</option>
+              </select>
+            </label>
+            <label>
+              Type
+              <select id="type" name="type" required>
+                <option>Apartment</option>
+                <option>Villa</option>
+                <option>Office</option>
+                <option>Land</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="status-shortcuts" aria-label="Quick listing status">
+            <button type="button" data-status-shortcut="For Sale">For Sale</button>
+            <button type="button" data-status-shortcut="For Rent">For Rent</button>
+            <button type="button" data-status-shortcut="Sold">Sold</button>
+            <button type="button" data-status-shortcut="Hidden">Draft</button>
+          </div>
+
+          <div class="form-grid">
+            <label class="checkbox-field">
+              <input id="isFeatured" type="checkbox">
+              Featured listing
+            </label>
+            <label>
+              Review date
+              <input id="reviewDate" type="date">
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <label data-main-only>
+              Featured order
+              <input id="featuredOrder" type="number" min="1" max="99" placeholder="1">
+            </label>
+            <label>
+              Thumbnail focus
+              <select id="imageFocus">
+                <option value="center">Center</option>
+                <option value="top">Top</option>
+                <option value="bottom">Bottom</option>
+                <option value="left">Left</option>
+                <option value="right">Right</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="main-only-fields" data-main-only>
+            <label>
+              Private exact address
+              <input id="privateAddress" placeholder="Building, floor, street, owner-only details">
+            </label>
+            <label>
+              Main admin private notes
+              <textarea id="privateNotes" rows="3" placeholder="Commission, owner terms, negotiation limit, keys, private reminders"></textarea>
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              Price
+              <input id="price" name="price" required placeholder="$425,000">
+            </label>
+            <label class="location-field">
+              Location
+              <input id="location" name="location" autocomplete="off" required placeholder="Achrafieh, Beirut">
+              <datalist id="lebanonAreaList">
+                <option value="Achrafieh, Beirut">
+                <option value="Ain El Mreisseh, Beirut">
+                <option value="Badaro, Beirut">
+                <option value="Bachoura, Beirut">
+                <option value="Beirut Central District">
+                <option value="Clemenceau, Beirut">
+                <option value="Gemmayze, Beirut">
+                <option value="Hamra, Beirut">
+                <option value="Karantina, Beirut">
+                <option value="Manara, Beirut">
+                <option value="Mar Elias, Beirut">
+                <option value="Mar Mikhael, Beirut">
+                <option value="Mazraa, Beirut">
+                <option value="Monot, Beirut">
+                <option value="Ras Beirut, Beirut">
+                <option value="Ras El Nabeh, Beirut">
+                <option value="Riad El Solh, Beirut">
+                <option value="Sassine, Beirut">
+                <option value="Sodeco, Beirut">
+                <option value="Tallet El Khayat, Beirut">
+                <option value="Verdun, Beirut">
+                <option value="Zaitunay Bay, Beirut">
+                <option value="Zokak El Blat, Beirut">
+                <option value="Aley, Mount Lebanon">
+                <option value="Aramoun, Aley">
+                <option value="Bchamoun, Aley">
+                <option value="Bhamdoun, Aley">
+                <option value="Choueifat, Aley">
+                <option value="Khaldeh, Aley">
+                <option value="Kfar Matta, Aley">
+                <option value="Sawfar, Aley">
+                <option value="Baabda, Mount Lebanon">
+                <option value="Betchay, Baabda">
+                <option value="Bsalim, Baabda">
+                <option value="Chiyah, Baabda">
+                <option value="Furn El Chebbak, Baabda">
+                <option value="Hadath, Baabda">
+                <option value="Hazmieh, Baabda">
+                <option value="Kahaleh, Baabda">
+                <option value="Louaizeh, Baabda">
+                <option value="Yarzeh, Baabda">
+                <option value="Bikfaya, Metn">
+                <option value="Biyada, Metn">
+                <option value="Bourj Hammoud, Metn">
+                <option value="Broummana, Metn">
+                <option value="Dbayeh, Metn">
+                <option value="Dora, Metn">
+                <option value="Fanar, Metn">
+                <option value="Jal El Dib, Metn">
+                <option value="Jdeideh, Metn">
+                <option value="Mansourieh, Metn">
+                <option value="Mazraat Yachouh, Metn">
+                <option value="Mkalles, Metn">
+                <option value="Mtein, Metn">
+                <option value="Naccache, Metn">
+                <option value="Rabieh, Metn">
+                <option value="Roumieh, Metn">
+                <option value="Sin El Fil, Metn">
+                <option value="Zalka, Metn">
+                <option value="Adma, Keserwan">
+                <option value="Ajaltoun, Keserwan">
+                <option value="Ballouneh, Keserwan">
+                <option value="Faraya, Keserwan">
+                <option value="Haret Sakher, Keserwan">
+                <option value="Jounieh, Keserwan">
+                <option value="Kaslik, Keserwan">
+                <option value="Kfarhbab, Keserwan">
+                <option value="Rayfoun, Keserwan">
+                <option value="Tabarja, Keserwan">
+                <option value="Zouk Mikael, Keserwan">
+                <option value="Zouk Mosbeh, Keserwan">
+                <option value="Byblos, Jbeil">
+                <option value="Amchit, Jbeil">
+                <option value="Blat, Jbeil">
+                <option value="Ehmej, Jbeil">
+                <option value="Halat, Jbeil">
+                <option value="Jbeil, Mount Lebanon">
+                <option value="Kartaba, Jbeil">
+                <option value="Laqlouq, Jbeil">
+                <option value="Ain Zhalta, Chouf">
+                <option value="Baakline, Chouf">
+                <option value="Barouk, Chouf">
+                <option value="Beiteddine, Chouf">
+                <option value="Damour, Chouf">
+                <option value="Deir El Qamar, Chouf">
+                <option value="Dibbiyeh, Chouf">
+                <option value="Jiyeh, Chouf">
+                <option value="Kfarhim, Chouf">
+                <option value="Moukhtara, Chouf">
+                <option value="Naameh, Chouf">
+                <option value="Amioun, Koura">
+                <option value="Anfeh, Koura">
+                <option value="Bishmizzine, Koura">
+                <option value="Chekka, Batroun">
+                <option value="Batroun, North Lebanon">
+                <option value="Douma, Batroun">
+                <option value="Kfarabida, Batroun">
+                <option value="Tannourine, Batroun">
+                <option value="Bcharre, North Lebanon">
+                <option value="Cedars, Bcharre">
+                <option value="Ehden, Zgharta">
+                <option value="Koura, North Lebanon">
+                <option value="Mina, Tripoli">
+                <option value="Tripoli, North Lebanon">
+                <option value="Zgharta, North Lebanon">
+                <option value="Akkar, North Lebanon">
+                <option value="Halba, Akkar">
+                <option value="Kobayat, Akkar">
+                <option value="Miniyeh, North Lebanon">
+                <option value="Danniyeh, North Lebanon">
+                <option value="Sidon, South Lebanon">
+                <option value="Saida, South Lebanon">
+                <option value="Abra, Saida">
+                <option value="Ghaziyeh, Saida">
+                <option value="Jezzine, South Lebanon">
+                <option value="Maghdouche, Saida">
+                <option value="Rmeileh, Chouf">
+                <option value="Tyre, South Lebanon">
+                <option value="Sour, South Lebanon">
+                <option value="Qana, Tyre">
+                <option value="Naqoura, Tyre">
+                <option value="Bint Jbeil, Nabatieh">
+                <option value="Hasbaya, Nabatieh">
+                <option value="Marjeyoun, Nabatieh">
+                <option value="Nabatieh, South Lebanon">
+                <option value="Kfar Roummane, Nabatieh">
+                <option value="Tebnine, Nabatieh">
+                <option value="Zahle, Beqaa">
+                <option value="Chtaura, Beqaa">
+                <option value="Taalabaya, Beqaa">
+                <option value="Qab Elias, Beqaa">
+                <option value="Bar Elias, Beqaa">
+                <option value="Ksara, Zahle">
+                <option value="Riyaq, Zahle">
+                <option value="Baalbek, Beqaa">
+                <option value="Hermel, Beqaa">
+                <option value="Rashaya, Beqaa">
+                <option value="West Beqaa">
+                <option value="Joub Jannine, West Beqaa">
+                <option value="Machghara, West Beqaa">
+                <option value="Qaraoun, West Beqaa">
+              </datalist>
+              <div id="locationSuggestions" class="location-suggestions" hidden></div>
+            </label>
+          </div>
+
+          <div class="form-grid three">
+            <label>
+              Beds
+              <input id="beds" name="beds" type="number" min="0" required>
+            </label>
+            <label>
+              Baths
+              <input id="baths" name="baths" type="number" min="0" required>
+            </label>
+            <label>
+              Area
+              <input id="area" name="area" required placeholder="185 sqm">
+            </label>
+          </div>
+
+          <div class="photo-upload-grid">
+            <label class="photo-upload-field">
+              Upload from phone gallery
+              <input id="imageFiles" name="imageFiles" type="file" accept="image/*" multiple>
+            </label>
+            <label class="photo-upload-field">
+              Take camera photo
+              <input id="cameraFile" name="cameraFile" type="file" accept="image/*" capture="environment">
+            </label>
+          </div>
+          <label>
+            Watermark style
+            <select id="watermarkPosition">
+              <option value="center">Center faded logo</option>
+            </select>
+          </label>
+          <input id="image" name="image" type="hidden">
+          <input id="images" name="images" type="hidden">
+          <input id="photoLocations" name="photoLocations" type="hidden">
+          <div class="photo-preview-panel" id="photoPreviewPanel">
+            <div id="photoPreviewGrid" class="photo-preview-grid"></div>
+            <span id="photoPreviewText">Choose photos from your phone gallery or take a camera photo. Low-resolution photos under 800x600 are removed automatically, and a faded K Properties watermark is added in the middle.</span>
+          </div>
+
+          <label>
+            Description
+            <textarea id="description" name="description" rows="4" required placeholder="Describe the property, view, finishes, parking, and ideal buyer or tenant."></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button class="primary-button" type="submit">Save Listing</button>
+            <button class="ghost-button" type="button" id="previewListingButton">Preview</button>
+            <button class="danger-button" type="button" id="deleteButton" hidden>Delete</button>
+            <button class="ghost-button" type="button" id="signOutButton" hidden>Sign Out</button>
+          </div>
+          <div id="listingQualityPanel" class="listing-quality-panel" aria-live="polite"></div>
+          <div id="listingPreviewPanel" class="admin-preview-panel" hidden></div>
+        </form>
+
+        <section class="admin-list-panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">Saved inventory</p>
+              <h2>Current Listings</h2>
+            </div>
+            <button class="ghost-button" id="restoreDefaultsButton" type="button">Restore Defaults</button>
+          </div>
+          <div id="adminInsights" class="admin-insights"></div>
+          <div id="leadLogPanel" class="lead-log-panel"></div>
+          <div class="admin-filter-grid">
+            <label>
+              Search
+              <input id="adminSearchFilter" placeholder="Ref, title, area, price">
+            </label>
+            <label>
+              Agent
+              <select id="adminOwnerFilter">
+                <option value="all">All agents</option>
+              </select>
+            </label>
+            <label>
+              Status
+              <select id="adminStatusFilter">
+                <option value="all">All status</option>
+                <option>For Sale</option>
+                <option>For Rent</option>
+                <option>Sold</option>
+                <option value="Hidden">Draft</option>
+                <option value="Archived">Archived</option>
+              </select>
+            </label>
+            <label>
+              Type
+              <select id="adminTypeFilter">
+                <option value="all">All types</option>
+                <option>Apartment</option>
+                <option>Villa</option>
+                <option>Office</option>
+                <option>Land</option>
+              </select>
+            </label>
+            <label>
+              Area
+              <select id="adminAreaFilter">
+                <option value="all">All areas</option>
+              </select>
+            </label>
+          </div>
+          <div id="adminList" class="admin-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="config.js?v=1"></script>
+    <script src="app.js?v=23"></script>
+  </body>
+</html>

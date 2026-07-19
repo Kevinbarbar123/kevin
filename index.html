@@ -1,165 +1,596 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>K Properties | Real Estate</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <style>
-    body { margin:0; font-family:Arial, sans-serif; color:#222; }
-    header { background:#111; color:#fff; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:10; }
-    header .logo { font-size:20px; font-weight:bold; }
-    header nav a { color:#fff; margin-left:16px; text-decoration:none; font-size:14px; }
-    header nav a:hover { text-decoration:underline; }
-
-    .hero { padding:80px 20px; background:url('https://images.pexels.com/photos/439391/pexels-photo-439391.jpeg') center/cover no-repeat; color:#fff; text-align:center; position:relative; }
-    .hero::before { content:''; position:absolute; inset:0; background:rgba(0,0,0,0.55); }
-    .hero-content { position:relative; max-width:600px; margin:0 auto; }
-    .hero h1 { font-size:36px; margin-bottom:10px; }
-    .hero p { font-size:16px; margin-bottom:20px; }
-    .btn { display:inline-block; padding:10px 20px; border-radius:4px; text-decoration:none; font-size:14px; cursor:pointer; }
-    .btn-primary { background:#f5b223; color:#111; font-weight:bold; }
-    .btn-outline { border:1px solid #fff; color:#fff; margin-left:8px; }
-
-    section { padding:50px 20px; max-width:1100px; margin:0 auto; }
-    h2 { font-size:26px; margin-bottom:20px; }
-
-    .grid { display:grid; gap:20px; }
-    @media (min-width: 768px) {
-      .grid-3 { grid-template-columns:repeat(3, 1fr); }
-      .grid-2 { grid-template-columns:repeat(2, 1fr); }
-    }
-
-    .card { border:1px solid #eee; border-radius:6px; overflow:hidden; background:#fff; }
-    .card img { width:100%; height:180px; object-fit:cover; }
-    .card-body { padding:12px 14px 16px; }
-    .card-title { font-size:16px; font-weight:bold; margin-bottom:4px; }
-    .card-meta { font-size:13px; color:#777; margin-bottom:4px; }
-    .card-price { font-size:15px; font-weight:bold; color:#111; margin-bottom:8px; }
-
-    .about-text { line-height:1.6; font-size:15px; }
-
-    .contact-box { display:grid; gap:20px; }
-    .contact-info p { margin:4px 0; font-size:14px; }
-    form input, form textarea, form select {
-      width:100%; padding:8px; margin-bottom:10px; font-size:14px;
-      border:1px solid #ccc; border-radius:4px;
-    }
-    form button { border:none; }
-
-    footer { background:#111; color:#aaa; padding:20px; text-align:center; font-size:13px; margin-top:40px; }
-    footer a { color:#f5b223; text-decoration:none; }
-  </style>
-</head>
-<body>
-
-<header>
-  <div class="logo">K Properties</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#listings">Listings</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-content">
-    <h1>Your Real Estate Partner in Lebanon</h1>
-    <p>Buying, selling or renting? K Properties helps you find the right property in Metn, Beirut and all over Lebanon.</p>
-    <a href="#listings" class="btn btn-primary">View Listings</a>
-    <a href="#contact" class="btn btn-outline">List Your Property</a>
-  </div>
-</section>
-
-<!-- FEATURED LISTINGS -->
-<section id="listings">
-  <h2>Featured Listings</h2>
-  <div class="grid grid-3">
-
-    <div class="card">
-      <img src="https://images.pexels.com/photos/439391/pexels-photo-439391.jpeg" alt="Apartment 1" />
-      <div class="card-body">
-        <div class="card-title">Modern Apartment - Beit Merry</div>
-        <div class="card-meta">3 Bedrooms · 2 Bathrooms · 150 m²</div>
-        <div class="card-price">$230,000</div>
-        <div class="card-meta">Ref: KP-001 · For Sale</div>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <base href="/">
+    <meta name="description" content="K Properties is a premium real estate brokerage in Lebanon for apartments, villas, rentals, property owners, and investors in Metn and surrounding areas.">
+    <meta name="keywords" content="Real Estate Lebanon, Apartments for Sale Lebanon, Metn Real Estate, Fanar Apartments, Mansourieh Apartments, Ain Saadeh Apartments, Property for Sale Lebanon, K Properties">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://kpropertieslebanon.com/">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <meta property="og:title" content="K Properties | Premium Real Estate Lebanon">
+    <meta property="og:description" content="Browse premium listings, request viewings, or list your property with K Properties through one-tap WhatsApp.">
+    <meta property="og:image" content="https://kpropertieslebanon.com/assets/k-properties-logo.png">
+    <meta property="og:url" content="https://kpropertieslebanon.com/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="K Properties | Premium Real Estate Lebanon">
+    <meta name="twitter:description" content="Browse premium listings, request viewings, or list your property with K Properties through one-tap WhatsApp.">
+    <meta name="twitter:image" content="https://kpropertieslebanon.com/assets/k-properties-logo.png">
+    <title>K Properties | Premium Real Estate Lebanon</title>
+    <link rel="icon" type="image/png" href="assets/k-properties-logo.png">
+    <link rel="apple-touch-icon" href="assets/k-properties-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=18">
+    <script type="application/ld+json" id="kp-base-schema">
+      {
+        "@context": "https://schema.org",
+        "@type": "RealEstateAgent",
+        "name": "K Properties",
+        "url": "https://kpropertieslebanon.com/",
+        "logo": "https://kpropertieslebanon.com/assets/k-properties-logo.png",
+        "image": "https://kpropertieslebanon.com/assets/k-properties-logo.png",
+        "telephone": "+96171467684",
+        "areaServed": ["Lebanon", "Metn", "Fanar", "Ain Saadeh", "Bsalim", "Beit Merry", "Mansourieh", "Jdeideh", "Mar Roukoz", "Antelias", "Qornet Chehwen", "Mazraat Yachouh"],
+        "sameAs": [
+          "https://www.instagram.com/kevinproperties/",
+          "https://www.tiktok.com/@kevin.barbar/"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="brand-loader" aria-hidden="true">
+      <div class="loader-card">
+        <img src="assets/k-properties-logo.png" alt="">
+        <span>K Properties</span>
       </div>
     </div>
 
-    <div class="card">
-      <img src="https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg" alt="Apartment 2" />
-      <div class="card-body">
-        <div class="card-title">Sunny Apartment - Mansourieh</div>
-        <div class="card-meta">2 Bedrooms · 2 Bathrooms · 120 m²</div>
-        <div class="card-price">$750 / month</div>
-        <div class="card-meta">Ref: KP-002 · For Rent</div>
+    <header class="site-header" data-header>
+      <a class="brand" href="index.html?refresh=5" aria-label="K Properties home">
+        <span class="brand-mark">
+          <img src="assets/k-properties-logo.png" alt="">
+        </span>
+        <span>
+          <strong>K Properties</strong>
+          <small>Real Estate Lebanon</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#listings">Listings</a>
+        <a href="#list-property">List Property</a>
+        <a href="#tools">Tools</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a href="admin.html?refresh=5">Admin</a>
+      </nav>
+
+      <a class="icon-button" href="https://wa.me/96171467684" aria-label="Message K Properties on WhatsApp">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M12 2a10 10 0 0 0-8.55 15.18L2.25 22l4.95-1.17A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-2.88.68.7-2.79-.2-.32A8.2 8.2 0 1 1 12 20.2Zm4.56-6.06c-.25-.13-1.47-.73-1.7-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.13-1.07-.39-2.03-1.25-.75-.67-1.26-1.49-1.41-1.74-.15-.25-.02-.39.11-.51.12-.12.25-.3.38-.44.13-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.06-.13-.57-1.37-.78-1.88-.21-.5-.42-.43-.57-.44h-.49c-.17 0-.45.06-.68.32-.23.25-.89.87-.89 2.12 0 1.25.91 2.46 1.04 2.63.13.17 1.79 2.74 4.34 3.84.61.26 1.08.42 1.45.54.61.19 1.16.16 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29Z"/>
+        </svg>
+      </a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <picture>
+          <source srcset="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=84" media="(min-width: 900px)">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=82" alt="Contemporary luxury home exterior">
+        </picture>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <img class="hero-logo" src="assets/k-properties-logo.png" alt="K Properties Real Estate Lebanon logo">
+          <p class="eyebrow">Real estate brokerage</p>
+          <h1>K Properties</h1>
+          <p>Premium homes, sharp local guidance, and a direct brokerage experience for buying, selling, and renting with confidence.</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#listings">View Listings</a>
+            <a class="secondary-button" href="/sell">List My Property</a>
+            <a class="secondary-button" href="https://wa.me/96171467684">WhatsApp K Properties</a>
+          </div>
+          <div class="hero-proof" aria-label="K Properties highlights">
+            <span>Owner lead response</span>
+            <span>Fast WhatsApp replies</span>
+            <span>Metn market focus</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="search-band" aria-label="Find a property">
+        <div class="search-field">
+          <label for="searchInput">Search</label>
+          <input id="searchInput" type="search" list="areaSuggestions" placeholder="Area, property type, or keyword">
+          <datalist id="areaSuggestions"></datalist>
+        </div>
+        <div class="search-field">
+          <label for="locationFilter">Area</label>
+          <select id="locationFilter">
+            <option value="all">All areas</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label for="priceFilter">Budget</label>
+          <select id="priceFilter">
+            <option value="all">Any price</option>
+            <option value="under-2000">Rent under $2,000</option>
+            <option value="under-500000">Buy under $500k</option>
+            <option value="over-500000">Buy over $500k</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label for="statusFilter">Status</label>
+          <select id="statusFilter">
+            <option value="all">All</option>
+            <option value="For Sale">For Sale</option>
+            <option value="For Rent">For Rent</option>
+            <option value="Sold">Sold</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label for="typeFilter">Type</label>
+          <select id="typeFilter">
+            <option value="all">All</option>
+            <option value="Apartment">Apartment</option>
+            <option value="Villa">Villa</option>
+            <option value="Office">Office</option>
+            <option value="Land">Land</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label for="sortFilter">Sort</label>
+          <select id="sortFilter">
+            <option value="featured">Featured first</option>
+            <option value="price-low">Price low to high</option>
+            <option value="price-high">Price high to low</option>
+            <option value="largest">Largest area</option>
+            <option value="price-sqm">Best price per sqm</option>
+          </select>
+        </div>
+        <div class="search-tools">
+          <strong id="resultCount">0 listings</strong>
+          <span id="savedCount">0 saved</span>
+          <span id="compareCount">0 compare</span>
+          <button id="clearFilters" class="clear-button" type="button">Clear</button>
+        </div>
+        <div class="quick-filters" aria-label="Quick property searches">
+          <button type="button" data-quick-filter="Apartment">Apartments</button>
+          <button type="button" data-quick-filter="Villa">Villas</button>
+          <button type="button" data-quick-filter="For Rent">Rentals</button>
+          <span id="areaQuickFilters"></span>
+          <button type="button" data-saved-filter>Saved</button>
+          <button type="button" data-available-filter>Hide sold</button>
+        </div>
+      </section>
+
+      <section class="section intro-section reveal">
+        <div>
+          <p class="eyebrow">Company led</p>
+          <h2>Premium brokerage with a sharper search experience</h2>
+        </div>
+        <p>K Properties pairs strong property presentation with fast, personal communication. Every inquiry can move directly to WhatsApp, phone, TikTok, or Instagram so serious leads never get lost.</p>
+      </section>
+
+      <section class="section spotlight-section reveal" aria-label="Featured property spotlight">
+        <div class="spotlight-copy">
+          <p class="eyebrow">Best first look</p>
+          <h2>Start with the homes that match serious intent</h2>
+          <p>The page now prioritizes fast scanning: budget, type, location, price, and one-tap WhatsApp are visible before visitors get tired of searching.</p>
+          <a class="text-link" href="#listings">Explore available listings</a>
+        </div>
+        <div class="spotlight-panel">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=82" alt="Luxury villa exterior">
+          <div>
+            <span>Featured</span>
+            <strong>Coastal Family Villa</strong>
+            <small>Dbayeh, Metn - $1,150,000</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="section market-strip reveal" aria-label="Brokerage highlights">
+        <article>
+          <strong>4</strong>
+          <span>featured properties</span>
+        </article>
+        <article>
+          <strong>1 tap</strong>
+          <span>WhatsApp inquiries</span>
+        </article>
+        <article>
+          <strong>24/7</strong>
+          <span>online browsing</span>
+        </article>
+      </section>
+
+      <section class="section trust-grid reveal" aria-label="Why browse with K Properties">
+        <article>
+          <span>Verified listings</span>
+          <strong>Cleaner property decisions</strong>
+          <p>Every listing is built around real photos, location, price per sqm, and quick availability checks.</p>
+        </article>
+        <article>
+          <span>Fast response</span>
+          <strong>One-tap WhatsApp</strong>
+          <p>Each property opens a focused message with the listing reference already included.</p>
+        </article>
+        <article>
+          <span>USD only</span>
+          <strong>No LBP confusion</strong>
+          <p>Prices and price-per-sqm stay clean for faster comparison.</p>
+        </article>
+      </section>
+
+      <section id="list-property" class="section owner-lead-section reveal">
+        <div class="owner-lead-copy">
+          <p class="eyebrow">Owner lead desk</p>
+          <h2>List Your Property With K Properties</h2>
+          <p>For owners who want to sell or rent, K Properties packages your property with premium presentation, sharp positioning, social media exposure, verified buyer handling, and fast follow-up.</p>
+          <div class="owner-benefits" aria-label="Owner benefits">
+            <span>Professional marketing</span>
+            <span>Social media promotion</span>
+            <span>Verified buyers</span>
+            <span>Fast response</span>
+            <span>Lebanon market expertise</span>
+          </div>
+          <div class="hero-actions">
+            <a class="primary-button" href="https://wa.me/96171467684?text=Hi%20K%20Properties%2C%20I%20want%20to%20list%20my%20property%20for%20sale%20or%20rent.">WhatsApp Us</a>
+            <a class="ghost-button" href="/sell">Get Confidential Review</a>
+          </div>
+        </div>
+        <form id="ownerLeadForm" class="owner-lead-form">
+          <h3>Property Owner Intake</h3>
+          <label>
+            Area
+            <input id="ownerLeadArea" required placeholder="Fanar, Mansourieh, Ain Saadeh">
+          </label>
+          <label>
+            Property type
+            <select id="ownerLeadType">
+              <option>Apartment</option>
+              <option>Villa</option>
+              <option>Office</option>
+              <option>Land</option>
+            </select>
+          </label>
+          <label>
+            Goal
+            <select id="ownerLeadGoal">
+              <option>Sell</option>
+              <option>Rent</option>
+              <option>Evaluate</option>
+            </select>
+          </label>
+          <label>
+            Quick note
+            <textarea id="ownerLeadNote" rows="3" placeholder="Size, condition, asking price, or timeline"></textarea>
+          </label>
+          <button class="primary-button" type="submit">Send Owner Request</button>
+        </form>
+      </section>
+
+      <section class="section area-guide reveal">
+        <div>
+          <p class="eyebrow">Area guide</p>
+          <h2>Browse by location signal</h2>
+        </div>
+        <div id="areaGuideGrid" class="area-guide-grid"></div>
+      </section>
+
+      <section id="listings" class="section listings-section reveal">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Featured portfolio</p>
+            <h2>Available Listings</h2>
+          </div>
+          <a class="text-link" href="admin.html?refresh=5">Manage listings</a>
+        </div>
+        <div id="listingGrid" class="listing-grid" aria-live="polite"></div>
+        <p id="emptyState" class="empty-state" hidden>No listings match your search.</p>
+      </section>
+
+      <section id="bestMatchSection" class="section best-match-section reveal" hidden>
+        <div>
+          <p class="eyebrow">Smart match</p>
+          <h2>Best current match</h2>
+        </div>
+        <article id="bestMatchCard" class="best-match-card"></article>
+      </section>
+
+      <section id="recentSection" class="section recent-section reveal" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Recently viewed</p>
+            <h2>Continue your shortlist</h2>
+          </div>
+          <button id="clearRecent" class="ghost-button" type="button">Clear Recent</button>
+        </div>
+        <div id="recentGrid" class="recent-grid"></div>
+      </section>
+
+      <section id="services" class="section services-section reveal">
+        <article>
+          <span>01</span>
+          <h3>Sell</h3>
+          <p>Position your property with clear pricing, strong visuals, qualified buyer handling, and fast communication.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Buy</h3>
+          <p>Compare homes quickly with area guidance, viewing coordination, negotiation support, and clean next steps.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Rent</h3>
+          <p>Match tenants and landlords through precise listing details, responsive follow-up, and practical scheduling.</p>
+        </article>
+      </section>
+
+      <section class="section process-section reveal">
+        <div>
+          <p class="eyebrow">Simple process</p>
+          <h2>From search to viewing without friction</h2>
+        </div>
+        <ol>
+          <li>
+            <strong>Search</strong>
+            <span>Filter by budget, status, area, and property type.</span>
+          </li>
+          <li>
+            <strong>Shortlist</strong>
+            <span>Scan price, beds, baths, area, and location at a glance.</span>
+          </li>
+          <li>
+            <strong>Message</strong>
+            <span>Open WhatsApp with the exact listing already included.</span>
+          </li>
+        </ol>
+      </section>
+
+      <section id="tools" class="section tools-section reveal">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Property intake</p>
+            <h2>Send your property details faster</h2>
+          </div>
+        </div>
+        <div class="tool-grid">
+          <form id="valuationForm" class="tool-panel">
+            <h3>Sell or Rent Your Property</h3>
+            <label>
+              Property area
+              <input id="valuationArea" required placeholder="Achrafieh, Beirut">
+            </label>
+            <label>
+              Property type
+              <select id="valuationType">
+                <option>Apartment</option>
+                <option>Villa</option>
+                <option>Office</option>
+                <option>Land</option>
+              </select>
+            </label>
+            <label>
+              Goal
+              <select id="valuationGoal">
+                <option>Sell</option>
+                <option>Rent</option>
+                <option>Evaluate</option>
+              </select>
+            </label>
+            <button class="primary-button" type="submit">Send to WhatsApp</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="section testimonials-section reveal">
+        <div>
+          <p class="eyebrow">Client confidence</p>
+          <h2>Built for serious property decisions</h2>
+        </div>
+        <div class="testimonial-grid">
+          <article>
+            <p>"The important details are easy to compare, and the WhatsApp flow makes inquiries fast."</p>
+            <strong>Buyer inquiry</strong>
+          </article>
+          <article>
+            <p>"A clean brokerage experience that feels premium without slowing visitors down."</p>
+            <strong>Seller inquiry</strong>
+          </article>
+          <article>
+            <p>"Listings are simple to scan on mobile, which is where most clients start."</p>
+            <strong>Rental inquiry</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="section faq-section reveal">
+        <div>
+          <p class="eyebrow">Questions</p>
+          <h2>Quick answers before messaging</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Can I request a viewing from the website?</summary>
+            <p>Yes. Use Ask on WhatsApp, Quick View, or Request Viewing and the listing details are included automatically.</p>
+          </details>
+          <details>
+            <summary>Can I save listings?</summary>
+            <p>Yes. Saved listings stay in this browser, and you can filter to only the properties you saved.</p>
+          </details>
+          <details>
+            <summary>Can sellers contact K Properties?</summary>
+            <p>Yes. The property form sends a structured WhatsApp message with area, type, and goal.</p>
+          </details>
+        </div>
+      </section>
+
+      <section id="contact" class="contact-section reveal">
+        <div>
+          <p class="eyebrow">Get in touch</p>
+          <h2>Contact K Properties</h2>
+          <p>Ready to list a property or book a viewing? Message K Properties directly and move while the opportunity is fresh.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="primary-button" href="tel:+96171467684">Call 71 467 684</a>
+          <a class="secondary-button light" href="https://wa.me/96171467684">Open WhatsApp</a>
+          <a class="secondary-button light" href="https://www.instagram.com/kevinproperties/">Instagram</a>
+          <a class="secondary-button light" href="https://www.tiktok.com/@kevin.barbar/" target="_blank" rel="noopener">TikTok @kevin.barbar</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>&copy; <span id="year"></span> K Properties. Real Estate Lebanon.</span>
+      <span>Phone: <a href="tel:+96171467684">+961 71 467 684</a></span>
+    </footer>
+
+    <a class="floating-whatsapp" href="https://wa.me/96171467684" aria-label="Open WhatsApp chat with K Properties">
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M12 2a10 10 0 0 0-8.55 15.18L2.25 22l4.95-1.17A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-2.88.68.7-2.79-.2-.32A8.2 8.2 0 1 1 12 20.2Zm4.56-6.06c-.25-.13-1.47-.73-1.7-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.13-1.07-.39-2.03-1.25-.75-.67-1.26-1.49-1.41-1.74-.15-.25-.02-.39.11-.51.12-.12.25-.3.38-.44.13-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.06-.13-.57-1.37-.78-1.88-.21-.5-.42-.43-.57-.44h-.49c-.17 0-.45.06-.68.32-.23.25-.89.87-.89 2.12 0 1.25.91 2.46 1.04 2.63.13.17 1.79 2.74 4.34 3.84.61.26 1.08.42 1.45.54.61.19 1.16.16 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29Z"/>
+      </svg>
+    </a>
+
+    <template id="listingCardTemplate">
+      <article class="listing-card">
+        <a class="listing-media" data-whatsapp-link>
+          <img data-image alt="">
+          <span data-status></span>
+          <span class="featured-badge" data-featured-badge hidden>Featured</span>
+          <span class="new-badge" data-new-badge hidden>New</span>
+          <span class="hot-badge" data-hot-badge hidden>Hot</span>
+        </a>
+        <div class="listing-body">
+          <small class="listing-reference" data-reference></small>
+          <div class="listing-title-row">
+            <h3 data-title></h3>
+            <strong data-price></strong>
+          </div>
+          <p data-location></p>
+          <small class="price-change-badge" data-price-badge hidden></small>
+          <p class="listing-type" data-type></p>
+          <dl class="listing-meta">
+            <div>
+              <dt>Beds</dt>
+              <dd data-beds></dd>
+            </div>
+            <div>
+              <dt>Baths</dt>
+              <dd data-baths></dd>
+            </div>
+            <div>
+              <dt>Area</dt>
+              <dd data-area></dd>
+            </div>
+            <div>
+              <dt>Per sqm</dt>
+              <dd data-price-sqm></dd>
+            </div>
+          </dl>
+          <p data-description></p>
+          <div class="listing-actions">
+            <button class="small-action" type="button" data-view-listing>Quick View</button>
+            <button class="small-action" type="button" data-save-listing>Save</button>
+            <button class="small-action" type="button" data-compare-listing>Compare</button>
+            <button class="small-action" type="button" data-share-listing>Share</button>
+          </div>
+          <a class="listing-cta" data-whatsapp-link>Ask on WhatsApp</a>
+        </div>
+      </article>
+    </template>
+
+    <dialog id="listingModal" class="listing-modal">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close listing details">Close</button>
+      <img data-modal-image alt="">
+      <div class="modal-body">
+        <p class="eyebrow" data-modal-status></p>
+        <h2 data-modal-title></h2>
+        <strong data-modal-price></strong>
+        <p data-modal-location></p>
+        <dl class="listing-meta">
+          <div>
+            <dt>Beds</dt>
+            <dd data-modal-beds></dd>
+          </div>
+          <div>
+            <dt>Baths</dt>
+            <dd data-modal-baths></dd>
+          </div>
+          <div>
+            <dt>Area</dt>
+            <dd data-modal-area></dd>
+          </div>
+          <div>
+            <dt>Per sqm</dt>
+            <dd data-modal-price-sqm></dd>
+          </div>
+        </dl>
+        <div class="modal-highlights" data-modal-highlights></div>
+        <p data-modal-description></p>
+        <div class="nearby-panel" data-modal-nearby></div>
+        <label class="viewing-planner">
+          Preferred viewing
+          <input type="datetime-local" data-viewing-time>
+        </label>
+        <div class="modal-actions">
+          <a class="primary-button" data-modal-whatsapp>Request Viewing</a>
+          <a class="ghost-button" data-modal-price-chat>Ask Price</a>
+          <button class="ghost-button" type="button" data-modal-share>Share Listing</button>
+          <button class="ghost-button" type="button" data-modal-sheet>Listing Sheet</button>
+          <button class="ghost-button" type="button" data-close-modal>Done</button>
+        </div>
+        <div class="modal-gallery" data-modal-gallery></div>
+        <div class="similar-listings" data-similar-listings></div>
       </div>
-    </div>
+    </dialog>
 
-    <div class="card">
-      <img src="https://images.pexels.com/photos/439227/pexels-photo-439227.jpeg" alt="Apartment 3" />
-      <div class="card-body">
-        <div class="card-title">Luxury Duplex - Adma</div>
-        <div class="card-meta">4 Bedrooms · 4 Bathrooms · 280 m²</div>
-        <div class="card-price">$1,000,000</div>
-        <div class="card-meta">Ref: KP-003 · For Sale</div>
+    <aside id="compareDrawer" class="compare-drawer" hidden>
+      <div>
+        <strong>Compare listings</strong>
+        <button id="clearCompare" class="ghost-button" type="button">Clear</button>
       </div>
-    </div>
+      <div id="compareGrid" class="compare-grid"></div>
+    </aside>
 
-  </div>
-</section>
+    <aside class="mobile-cta-bar" aria-label="Quick contact actions">
+      <a href="https://wa.me/96171467684">WhatsApp Us</a>
+      <a href="#list-property">List My Property</a>
+    </aside>
 
-<!-- ABOUT -->
-<section id="about">
-  <h2>About K Properties</h2>
-  <div class="about-text">
-    <p>K Properties is a modern real estate company based in Lebanon, focused on residential and investment properties in Metn, Beirut and surrounding areas.</p>
-    <p>Whether you are buying your first apartment, upgrading, or searching for a high‑return investment, K Properties offers:</p>
-    <ul>
-      <li>Verified listings with real photos and accurate details</li>
-      <li>Honest pricing and transparent negotiations</li>
-      <li>Personalized support from viewing to contract signing</li>
-    </ul>
-    <p>Tell us what you are looking for, and we will send you a short list of properties that really match your criteria.</p>
-  </div>
-</section>
+    <dialog id="ownerLeadDialog" class="lead-dialog">
+      <button class="modal-close" type="button" data-close-lead-dialog aria-label="Close owner form">Close</button>
+      <div>
+        <p class="eyebrow">Quick help</p>
+        <h2>Want K Properties to help with your property?</h2>
+        <p>Send the area and goal. The message opens in WhatsApp so the conversation starts immediately.</p>
+      </div>
+      <form id="quickLeadForm" class="owner-lead-form compact">
+        <label>
+          Area
+          <input id="quickLeadArea" required placeholder="Fanar, Antelias, Bsalim">
+        </label>
+        <label>
+          Goal
+          <select id="quickLeadGoal">
+            <option>Sell</option>
+            <option>Rent</option>
+            <option>Buy</option>
+            <option>Invest</option>
+          </select>
+        </label>
+        <button class="primary-button" type="submit">Continue on WhatsApp</button>
+      </form>
+    </dialog>
 
-<!-- CONTACT -->
-<section id="contact">
-  <h2>Contact Us</h2>
-  <div class="contact-box">
-    <div class="contact-info">
-      <p><strong>K Properties</strong></p>
-      <p>Metn · Lebanon</p>
-      <p>Phone / WhatsApp: +961 70 000 000</p>
-      <p>Email: info@kpropertieslb.com</p>
-      <p>Instagram / TikTok: @kproperties</p>
-    </div>
+    <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top">Top</button>
 
-    <form action="#" method="post">
-      <input type="text" name="name" placeholder="Full Name" required />
-      <input type="tel" name="phone" placeholder="Phone / WhatsApp" required />
-      <input type="email" name="email" placeholder="Email (optional)" />
-      <select name="service" required>
-        <option value="">I want to...</option>
-        <option value="buy">Buy a property</option>
-        <option value="rent">Rent a property</option>
-        <option value="sell">Sell / list my property</option>
-      </select>
-      <textarea name="message" rows="4" placeholder="Tell us what you are looking for (area, budget, size)"></textarea>
-      <button class="btn btn-primary" type="submit">Send Inquiry</button>
-    </form>
-  </div>
-</section>
-
-<footer>
-  © <span id="year"></span> K Properties · All rights reserved.
-</footer>
-
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-</script>
-
-</body>
+    <script src="config.js?v=1"></script>
+    <script src="app.js?v=24"></script>
+  </body>
 </html>
