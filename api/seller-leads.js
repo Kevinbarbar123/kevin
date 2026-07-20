@@ -80,7 +80,7 @@ module.exports = async function handler(request, response) {
     }
 
     if (request.method === "POST") {
-      const body = await readBody(request);
+      const body = await readBody(request, 50_000);
       if (body.action === "update") {
         const credentials = mapCredentials(request);
         const stage = requiredChoice(body.stage, allowedStages, "pipeline stage");

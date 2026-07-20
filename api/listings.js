@@ -16,6 +16,11 @@ function send(response, status, payload) {
   response.statusCode = status;
   response.setHeader("content-type", "application/json; charset=utf-8");
   response.setHeader("cache-control", "no-store");
+  response.setHeader("cross-origin-resource-policy", "same-origin");
+  response.setHeader("permissions-policy", "camera=(), microphone=(), geolocation=()");
+  response.setHeader("referrer-policy", "no-referrer");
+  response.setHeader("x-content-type-options", "nosniff");
+  response.setHeader("x-frame-options", "DENY");
   response.end(JSON.stringify(payload));
 }
 
@@ -72,10 +77,13 @@ function publicAuthPayload(payload) {
   };
 }
 
-async function readBody(request) {
+async function readBody(request, limit = 1_000_000) {
   const chunks = [];
+  let length = 0;
 
   for await (const chunk of request) {
+    length += chunk.length;
+    if (length > limit) throw new Error("Request body is too large.");
     chunks.push(chunk);
   }
 
@@ -98,7 +106,8 @@ async function rpc(name, body) {
       authorization: `Bearer ${SUPABASE_ANON_KEY}`,
       "content-type": "application/json"
     },
-    body: JSON.stringify(body)
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(20_000)
   });
   const text = await response.text();
   const payload = text ? JSON.parse(text) : null;
