@@ -1,3 +1,4 @@
+const { timingSafeEqual } = require("node:crypto");
 const { mapCredentials, readBody, rpc, send } = require("./listings.js").shared;
 
 const submissionWindows = new Map();
@@ -67,6 +68,35 @@ function sellerLead(body) {
   };
 }
 
+
+// Server-to-server ingestion only. Never expose this token to browser code.
+function intakeAuthorized(request) {
+  const expected = process.env.KP_OWNER_INTAKE_TOKEN || "";
+  const provided = String(request.headers.authorization || "");
+  if (Buffer.byteLength(expected) < 32 || !provided.startsWith("Bearer ")) return false;
+  const a = Buffer.from(provided.slice(7));
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+function automationSellerLead(body) {
+  // Rental intake and incomplete conversations must remain in the upstream queue.
+  if (body.intent !== "sell") throw new Error("Only confirmed sale leads are supported.");
+  if (body.ownerConfirmed !== true) throw new Error("Owner confirmation is required.");
+  if (body.consent !== true) throw new Error("Contact permission is required.");
+  const eventId = cleanText(body.eventId, 120);
+  if (!eventId || eventId !== String(body.eventId)) throw new Error("A stable event ID is required.");
+  return sellerLead({
+    ...body,
+    attribution: {
+      source: "whatsapp",
+      medium: "messaging",
+      campaign: cleanText(body.attribution?.campaign, 100) || "owner_acquisition",
+      content: cleanText(body.attribution?.content, 100) || "automated_intake"
+    }
+  });
+}
+
 module.exports = async function handler(request, response) {
   try {
     if (request.method === "GET") {
@@ -81,6 +111,30 @@ module.exports = async function handler(request, response) {
 
     if (request.method === "POST") {
       const body = await readBody(request, 50_000);
+      if (body.action === "ingest_owner") {
+        if (!intakeAuthorized(request)) {
+          send(response, 401, { error: "Unauthorized." });
+          return;
+        }
+        let validated;
+        try {
+          validated = automationSellerLead(body);
+        } catch (error) {
+          send(response, 422, { error: error.message });
+          return;
+        }
+        // Upstream must durably claim eventId before calling this endpoint.
+        // The existing RPC has no verified idempotency contract; do not
+        // automatically replay requests with an ambiguous outcome.
+        try {
+          const lead = await rpc("kp_submit_seller_lead", { p_lead: validated });
+          send(response, 201, { lead, eventId: body.eventId });
+        } catch {
+          send(response, 502, { error: "CRM write not confirmed. Reconcile before retrying." });
+        }
+        return;
+      }
+
       if (body.action === "update") {
         const credentials = mapCredentials(request);
         const stage = requiredChoice(body.stage, allowedStages, "pipeline stage");
@@ -109,3 +163,5 @@ module.exports = async function handler(request, response) {
     send(response, 400, { error: error.message || "Could not process the seller request." });
   }
 };
+
+module.exports.intake = { intakeAuthorized, automationSellerLead };
